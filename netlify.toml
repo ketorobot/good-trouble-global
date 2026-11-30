@@ -1,0 +1,7 @@
+[build]
+  command = "node scripts/build-public.mjs"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

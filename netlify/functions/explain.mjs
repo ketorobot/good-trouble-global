@@ -1,6 +1,14 @@
+import factsCatalog from "../lib/facts-catalog.mjs";
+
+const FACT_CATEGORIES = new Map();
+for (const [category, facts] of Object.entries(factsCatalog)) {
+  for (const fact of facts) FACT_CATEGORIES.set(fact.trim(), category);
+}
+
 const DEFAULT_ORIGINS = [
   "https://goodtroubleglobal.com",
   "https://www.goodtroubleglobal.com",
+  "https://law.goodtroubleglobal.com",
   "https://good-trouble-global.netlify.app",
   "http://localhost:8888",
   "http://localhost:3000",
@@ -16,9 +24,10 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const MODEL = process.env.EXPLAIN_MODEL || "claude-haiku-4-5-20251001";
-const MAX_TOKENS = Number(process.env.EXPLAIN_MAX_TOKENS || 700);
+const requestedTokens = Number(process.env.EXPLAIN_MAX_TOKENS || 700);
+const MAX_TOKENS = Number.isFinite(requestedTokens) ? Math.max(1, Math.min(1024, Math.floor(requestedTokens))) : 700;
 const MAX_FACT_LEN = 500;
-const MAX_CATEGORY_LEN = 60;
+const MAX_BODY_BYTES = 4096;
 
 const WINDOW_MS = 60000;
 const MAX_PER_WINDOW = 20;
@@ -41,17 +50,13 @@ Rules:
 - Bold at most two short phrases using **double asterisks**.
 - If the fact is oversimplified, contested, or out of date, say so plainly in one clause and give the better version.`;
 
-const ORIGIN_RE = /^https:\/\/([a-z0-9-]+--)?good-trouble-global\.netlify\.app$/i;
-
 function originAllowed(o) {
-  if (!o) return true;
-  if (ALLOWED_ORIGINS.has(o)) return true;
-  return ORIGIN_RE.test(o);
+  return Boolean(o && ALLOWED_ORIGINS.has(o));
 }
 
 function corsHeaders(origin) {
   const h = {
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -63,7 +68,7 @@ function corsHeaders(origin) {
 function err(status, message, origin) {
   return new Response(JSON.stringify({ error: message }), {
     status,
-    headers: { "Content-Type": "application/json", ...corsHeaders(origin) },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...corsHeaders(origin) },
   });
 }
 
@@ -83,49 +88,53 @@ export default async (req, context) => {
   const origin = req.headers.get("origin") || "";
   const API_KEY = (process.env.ANTHROPIC_API_KEY || "").trim();
 
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
-
-  if (req.method === "GET" && new URL(req.url).searchParams.get("diag") === "1") {
-    return new Response(
-      JSON.stringify({
-        hasKey: API_KEY.length > 0,
-        prefixOk: API_KEY.startsWith("sk-ant-"),
-        hadWhitespace: API_KEY !== (process.env.ANTHROPIC_API_KEY || ""),
-        model: MODEL,
-        context: process.env.CONTEXT || "unknown",
-      }),
-      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders(origin) } }
-    );
+  if (req.method === "OPTIONS") {
+    return originAllowed(origin)
+      ? new Response(null, { status: 204, headers: corsHeaders(origin) })
+      : err(403, "Forbidden origin", origin);
   }
-
   if (req.method !== "POST") return err(405, "Method not allowed", origin);
-  if (origin && !ALLOWED_ORIGINS.has(origin)) return err(403, "Forbidden origin", origin);
-  if (!API_KEY) return err(500, "Server missing ANTHROPIC_API_KEY", origin);
+  // Origin is browser hygiene, not authentication. Catalog validation and platform limits
+  // bound this intentionally public feature; a provider spending cap remains separate.
+  if (!originAllowed(origin)) return err(403, "Forbidden origin", origin);
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return err(415, "JSON required", origin);
 
-  const ip =
-    req.headers.get("x-nf-client-connection-ip") ||
-    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
-    (context && context.ip) ||
-    "unknown";
+  const ip = context?.ip || "unknown";
   if (rateLimited(ip)) return err(429, "Slow down a moment, then try again.", origin);
 
   let body;
   try {
-    body = await req.json();
+    const reader = req.body?.getReader();
+    if (!reader) return err(400, "Invalid JSON body", origin);
+    const chunks = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return err(413, "Request too large", origin);
+      }
+      chunks.push(value);
+    }
+    body = JSON.parse(new TextDecoder().decode(Buffer.concat(chunks)));
   } catch {
     return err(400, "Invalid JSON body", origin);
   }
 
   const fact = typeof body?.fact === "string" ? body.fact.trim() : "";
-  const category = typeof body?.category === "string" ? body.category.trim().slice(0, MAX_CATEGORY_LEN) : "";
-
   if (!fact) return err(400, "Missing 'fact'", origin);
   if (fact.length > MAX_FACT_LEN) return err(413, "Fact too long", origin);
+  const category = FACT_CATEGORIES.get(fact);
+  if (!category) return err(400, "Choose a fact from the feed.", origin);
+  if (!API_KEY) return err(503, "Explanations are temporarily unavailable.", origin);
 
   let upstream;
   try {
     upstream = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
+      signal: AbortSignal.timeout(25000),
       headers: {
         "Content-Type": "application/json",
         "x-api-key": API_KEY,
@@ -144,11 +153,8 @@ export default async (req, context) => {
   }
 
   if (!upstream.ok || !upstream.body) {
-    let detail = "";
-    try {
-      detail = (await upstream.text()).slice(0, 300);
-    } catch {}
-    return err(upstream.status === 429 ? 429 : 502, `Model error${detail ? ": " + detail : ""}`, origin);
+    await upstream.body?.cancel().catch(() => {});
+    return err(upstream.status === 429 ? 429 : 502, "Explanations are temporarily unavailable.", origin);
   }
 
   const decoder = new TextDecoder();
@@ -204,4 +210,12 @@ export default async (req, context) => {
   });
 };
 
-export const config = { path: "/api/explain" };
+export const config = {
+  path: "/api/explain",
+  rateLimit: {
+    windowLimit: 10,
+    windowSize: 60,
+    aggregateBy: ["ip", "domain"],
+    action: "rate_limit",
+  },
+};

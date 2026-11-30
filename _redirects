@@ -12,7 +12,7 @@ https://law.goodtroubleglobal.com/contact.html  /#contact  301!
 https://law.goodtroubleglobal.com/demo  /#example  301!
 https://law.goodtroubleglobal.com/demo/*  /#example  301!
 /demo/plt-beauty.html  /demo/medspa.html  301
-/case-studies/*  /  301
+/case-studies/*  /  301!
 /team  /about  301
 
 # Canonical sales paths; preserve old links.
