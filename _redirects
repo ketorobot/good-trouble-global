@@ -1,3 +1,8 @@
+# PI homepage; domain-scoped so the med-spa alias keeps the existing site.
+https://goodtroubleglobal.com/  /law/index.html  200!
+https://goodtroubleglobal.com/index.html  /law/index.html  200!
+https://www.goodtroubleglobal.com/  https://goodtroubleglobal.com/  302!
+https://www.goodtroubleglobal.com/index.html  https://goodtroubleglobal.com/  302!
 https://law.goodtroubleglobal.com/  /law/index.html  200!
 http://law.goodtroubleglobal.com/  /law/index.html  200!
 https://law.goodtroubleglobal.com/pricing  /  301!
