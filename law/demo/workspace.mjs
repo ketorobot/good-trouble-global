@@ -82,6 +82,7 @@ function render(resetQuestion) {
   get('records').replaceChildren(...ids.map(id => cite(id, true)));
   if (resetQuestion) get('case-question').value = issue.ask;
   get('workspace').hidden = false;
+  get('case-excerpt').hidden = true;
 }
 
 function urlFor(issue, added) {

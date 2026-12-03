@@ -24,8 +24,8 @@
 <script src="/law/law.js?v=20261203" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CX7EDP4Z0N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CX7EDP4Z0N');</script>
-<link rel="stylesheet" href="/law/demo/demo.css?v=20261203">
-<script type="module" src="/law/demo/workspace.mjs?v=20261203"></script>
+<link rel="stylesheet" href="/law/demo/demo.css?v=20261203b">
+<script type="module" src="/law/demo/workspace.mjs?v=20261203b"></script>
 </head>
 <body class="law-site demo-site">
 <a class="skip-link" href="#main">Skip to case file</a>
@@ -44,7 +44,12 @@
       <p>A delivery truck rear-ended Mara Vega on February 4. Choose an issue, add a record to the file, or <a href="#ask">ask the AI a question of your own</a>.</p>
     </div>
   </div>
-  <noscript><div class="wrap static-note"><h2>The treatment gap</h2><p>The February 6 referral and March 20 PT evaluation are 42 days apart. The scheduling log shows that Vega called February 7 and accepted the first appointment offered. Enable JavaScript to inspect the records, try the other issues and ask the AI a question.</p></div></noscript>
+  <section class="wrap static-note" id="case-excerpt" aria-labelledby="excerpt-title">
+    <h2 id="excerpt-title">The six-week treatment gap</h2>
+    <p>The February 6 referral and March 20 PT evaluation are 42 days apart. The clinic’s scheduling entry shows when Vega sought an appointment.</p>
+    <details><summary>Read the February 7 entry · PT scheduling log, p. 4</summary><blockquote>Patient called about referral. First opening offered: March 20. Patient accepted and requested cancellation list.</blockquote></details>
+    <p><a href="/law/demo/">Reload the case workspace</a> to explore the other exhibits and ask a live question. The interactive tools use JavaScript.</p>
+  </section>
   <div class="wrap case-workspace" id="workspace" hidden>
     <nav class="issue-nav" aria-label="Issues in the case file">
       <a href="?issue=treatment" data-issue="treatment">Treatment gap</a><a href="?issue=wages" data-issue="wages">Lost earnings</a><a href="?issue=deposition" data-issue="deposition">Deposition prep</a>
@@ -67,7 +72,7 @@
       <aside class="file-rail" aria-label="Source documents and AI questions">
         <section class="record-index" aria-labelledby="index-title"><div class="rail-heading"><h2 id="index-title">Source records</h2><span id="record-count"></span></div><div id="records"></div></section>
         <section class="ask-panel" id="ask" aria-labelledby="ask-title">
-          <p class="eyebrow">Live AI</p><h2 id="ask-title">Ask about this file</h2>
+          <p class="eyebrow">Live AI</p><h2 id="ask-title">Ask about these records</h2>
           <form id="ask-form">
             <label for="case-question">Your question</label>
             <textarea id="case-question" name="question" rows="2" maxlength="300" required aria-describedby="ai-note"></textarea>

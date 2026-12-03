@@ -9,6 +9,10 @@
 .demo-mast p a { color: var(--sand); text-decoration: underline; text-underline-offset: 3px; }
 .case-workspace, .static-note { padding-block: 22px 58px; color: var(--ink); color-scheme: light; }
 .case-workspace p, .static-note p { color: #404e55; }
+.static-note { max-width: 720px; }
+.static-note summary { cursor: pointer; }
+.static-note details { margin-bottom: 18px; }
+.static-note a { text-decoration: underline; }
 .case-workspace .eyebrow, .source-page .eyebrow { color: #665331; font-size: .73rem; margin-bottom: 11px; }
 .case-workspace :focus-visible, .demo-site dialog :focus-visible { outline: 2px solid #32615a; outline-offset: 4px; }
 .issue-nav { display: flex; flex-wrap: wrap; gap: 5px 18px; border-bottom: 1px solid #b9b6ab; margin-bottom: 23px; }
