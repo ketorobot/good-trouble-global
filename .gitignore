@@ -1,3 +1,4 @@
 dist/
+node_modules/
 .netlify/
 netlify/lib/facts-catalog.mjs

@@ -14,8 +14,10 @@ https://law.goodtroubleglobal.com/about  /#about  301!
 https://law.goodtroubleglobal.com/about.html  /#about  301!
 https://law.goodtroubleglobal.com/contact  /#contact  301!
 https://law.goodtroubleglobal.com/contact.html  /#contact  301!
-https://law.goodtroubleglobal.com/demo  /#example  301!
-https://law.goodtroubleglobal.com/demo/*  /#example  301!
+https://law.goodtroubleglobal.com/demo  /law/demo/  301!
+https://law.goodtroubleglobal.com/demo/*  /law/demo/  301!
+https://goodtroubleglobal.com/demo  /law/demo/  302!
+https://goodtroubleglobal.com/demo/  /law/demo/  302!
 /demo/plt-beauty.html  /demo/medspa.html  301
 /case-studies/*  /  301!
 /team  /about  301
