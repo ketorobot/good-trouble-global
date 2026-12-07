@@ -15,7 +15,7 @@ const files = [
   'pricing.html', 'privacy.html', 'robots.txt', 'services.html', 'sitemap.xml',
   'terms.html', 'thanks.html', 'why-ai.html',
 ];
-const directories = ['assets', 'demo', 'dirty-dogs', 'facts', 'hype', 'icons', 'img', 'law', 'logos', 'social-assets', 'tools'];
+const directories = ['assets', 'demo', 'facts', 'hype', 'icons', 'img', 'law', 'logos', 'social-assets', 'tools'];
 for (const name of [...files, ...directories]) {
   await fs.cp(path.join(root, name), path.join(output, name), { recursive: true });
 }
