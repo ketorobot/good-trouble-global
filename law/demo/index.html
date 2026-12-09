@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vega v. Alder Freight | Good Trouble case demo</title>
-<meta name="description" content="Work through a fictional collision case. Add records, inspect citations and ask the AI a question about treatment, lost earnings or deposition testimony.">
+<title>Try it on a sample case | Good Trouble</title>
+<meta name="description" content="Try Good Trouble’s software on a made-up collision case. Ask a question, read the answer and open the page it came from.">
 <link rel="canonical" href="https://goodtroubleglobal.com/law/demo/">
 <meta name="theme-color" content="#0a1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Good Trouble">
-<meta property="og:title" content="Vega v. Alder Freight | Good Trouble case demo">
-<meta property="og:description" content="Open a fictional collision file, inspect the sources and ask a question about the record.">
+<meta property="og:title" content="Try it on a sample case | Good Trouble">
+<meta property="og:description" content="Ask a question about a made-up collision case, read the answer and open the page it came from.">
 <meta property="og:url" content="https://goodtroubleglobal.com/law/demo/">
 <meta property="og:image" content="https://goodtroubleglobal.com/logo.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,12 +20,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20261001">
-<link rel="stylesheet" href="/law/law.css?v=20261209p">
-<script src="/law/law.js?v=20261203" defer></script>
+<link rel="stylesheet" href="/law/law.css?v=20261209q">
+<script src="/law/law.js?v=20261209" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CX7EDP4Z0N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CX7EDP4Z0N');</script>
-<link rel="stylesheet" href="/law/demo/demo.css?v=20261209p">
-<script type="module" src="/law/demo/workspace.mjs?v=20261203b"></script>
+<link rel="stylesheet" href="/law/demo/demo.css?v=20261209q">
+<script type="module" src="/law/demo/workspace.mjs?v=20261209"></script>
 </head>
 <body class="law-site demo-site">
 <a class="skip-link" href="#main">Skip to case file</a>
@@ -33,62 +33,69 @@
   <div class="wrap nav"><a class="brand" href="/law/" aria-label="Good Trouble for law firms home">
 <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="255 34" transform="rotate(-60 60 60)"/><circle cx="93" cy="33" r="3" fill="currentColor"/><text x="60" y="75" text-anchor="middle" font-family="Marcellus,serif" font-size="43" fill="currentColor">GT</text></svg>
 <span>GOOD TROUBLE</span></a>
-    <a class="back-link" href="/law/"><span aria-hidden="true">←</span> Back to the PI site</a>
+    <a class="back-link" href="/law/"><span aria-hidden="true">←</span> Back to Good Trouble</a>
   </div>
 </header>
 <main id="main">
   <div class="demo-mast">
     <div class="wrap">
-      <p class="eyebrow">Interactive case demo · Fictional records</p>
+      <p class="eyebrow">Try the software · Sample case, nothing here is real</p>
       <h1>Vega <em>v.</em> Alder Freight</h1>
-      <p>A delivery truck rear-ended Mara Vega on February 4. Choose an issue, add a record to the file, or <a href="#ask">ask the AI a question of your own</a>.</p>
+      <p>This is what your staff would see. A delivery truck rear-ended Mara Vega on February 4. Pick a question, add a record to the file and watch the answer change, or <a href="#ask">type a question of your own</a>. Click any source to read the page behind it.</p>
     </div>
   </div>
   <section class="wrap static-note" id="case-excerpt" aria-labelledby="excerpt-title">
     <h2 id="excerpt-title">The six-week treatment gap</h2>
     <p>The February 6 referral and March 20 PT evaluation are 42 days apart. The clinic’s scheduling entry shows when Vega sought an appointment.</p>
     <details><summary>Read the February 7 entry · PT scheduling log, p. 4</summary><blockquote>Patient called about referral. First opening offered: March 20. Patient accepted and requested cancellation list.</blockquote></details>
-    <p><a href="/law/demo/">Reload the case workspace</a> to explore the other exhibits and ask a live question. The interactive tools use JavaScript.</p>
+    <p><a href="/law/demo/">Reload this page</a> to see the other records and ask your own question. The sample case needs JavaScript turned on.</p>
   </section>
   <div class="wrap case-workspace" id="workspace" hidden>
     <nav class="issue-nav" aria-label="Issues in the case file">
-      <a href="?issue=treatment" data-issue="treatment">Treatment gap</a><a href="?issue=wages" data-issue="wages">Lost earnings</a><a href="?issue=deposition" data-issue="deposition">Deposition prep</a>
+      <a href="?issue=treatment" data-issue="treatment">Treatment gap</a><a href="?issue=wages" data-issue="wages">Lost wages</a><a href="?issue=deposition" data-issue="deposition">Deposition prep</a>
     </nav>
     <div class="workspace-grid">
       <div class="case-main">
         <section class="case-review" aria-labelledby="issue-question">
-          <p class="eyebrow">Issue for review</p>
+          <p class="eyebrow">The question</p>
           <h2 id="issue-question"></h2>
           <div class="finding"><h3 id="finding-title"></h3><p id="finding-summary"></p><div class="citations" id="finding-cites"></div></div>
           <div class="add-record"><button type="button" id="change-record" class="record-toggle"></button><span id="edition-label"></span></div>
         </section>
         <section class="work-product" aria-labelledby="draft-title">
-          <div class="draft-heading"><div><p class="eyebrow">Sample work product · For attorney review</p><h2 id="draft-title"></h2></div>
+          <div class="draft-heading"><div><p class="eyebrow">First draft · For an attorney to review</p><h2 id="draft-title"></h2></div>
           <button type="button" id="save-draft" class="small-action">Download draft</button></div>
           <div id="draft-text"></div>
-          <div class="open-point"><h3>Still to establish</h3><p id="next-point"></p></div>
+          <div class="open-point"><h3>What’s still missing</h3><p id="next-point"></p></div>
         </section>
       </div>
       <aside class="file-rail" aria-label="Source documents and AI questions">
-        <section class="record-index" aria-labelledby="index-title"><div class="rail-heading"><h2 id="index-title">Source records</h2><span id="record-count"></span></div><div id="records"></div></section>
+        <section class="record-index" aria-labelledby="index-title"><div class="rail-heading"><h2 id="index-title">Records in this file</h2><span id="record-count"></span></div><div id="records"></div></section>
         <section class="ask-panel" id="ask" aria-labelledby="ask-title">
-          <p class="eyebrow">Live AI</p><h2 id="ask-title">Ask about these records</h2>
+          <p class="eyebrow">Try it yourself</p><h2 id="ask-title">Ask your own question</h2>
           <form id="ask-form">
             <label for="case-question">Your question</label>
             <textarea id="case-question" name="question" rows="2" maxlength="300" required aria-describedby="ai-note"></textarea>
-            <p id="ai-note">Ask about the fictional records shown here. Netlify and Anthropic process your question. Leave out real client information.</p>
-            <button type="submit" class="button" id="ask-button">Ask the file <span aria-hidden="true">→</span></button>
+            <p id="ai-note">It answers only from the made-up records shown here. Netlify and Anthropic process your question, so please don’t type real client information.</p>
+            <button type="submit" class="button" id="ask-button">Get an answer <span aria-hidden="true">→</span></button>
           </form>
-          <p id="answer-status" role="status"></p><div id="answer" hidden><h3>AI response</h3><p id="answer-text"></p><div class="citations" id="answer-cites"></div></div>
+          <p id="answer-status" role="status"></p><div id="answer" hidden><h3>Answer</h3><p id="answer-text"></p><div class="citations" id="answer-cites"></div></div>
         </section>
       </aside>
     </div>
     <p id="workspace-status" class="sr-only" role="status"></p>
   </div>
+  <section class="closing demo-cta" aria-labelledby="demo-cta-title">
+    <div class="wrap">
+      <h2 id="demo-cta-title">Want this on your own case files?</h2>
+      <p>This sample runs on a made-up case. We set the same thing up for your firm, on the software you already use. The first conversation is free.</p>
+      <div class="actions"><a class="button" href="/law/#contact">Talk to us <span aria-hidden="true">→</span></a><a class="text-link" href="/law/">See everything it does</a></div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><div class="wrap footer-bottom"><span>© 2026 Good Trouble LLC</span><nav aria-label="Footer"><a href="/law/#contact">Talk about your firm</a><a href="/law/">PI home</a><a href="/privacy">Privacy</a></nav></div></footer>
+<footer class="site-footer"><div class="wrap footer-bottom"><span>© 2026 Good Trouble LLC</span><nav aria-label="Footer"><a href="/law/#contact">Talk to us</a><a href="/law/">Home</a><a href="/privacy">Privacy</a></nav></div></footer>
 <dialog id="source-dialog" aria-labelledby="source-title">
-  <div class="source-bar"><span>Source exhibit</span><button type="button" id="close-source">Close <span aria-hidden="true">×</span></button></div>
+  <div class="source-bar"><span>Source record</span><button type="button" id="close-source">Close <span aria-hidden="true">×</span></button></div>
   <div class="source-page"><p class="eyebrow" id="source-author"></p><h2 id="source-title"></h2><p id="source-date"></p><blockquote id="source-text"></blockquote><div class="exhibit-foot"><span>Fictional record excerpt</span><span id="source-page-number"></span></div></div>
 </dialog>
 </body>

@@ -67,6 +67,9 @@
 #answer .citations { margin-top: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .demo-site .site-footer { background: var(--bg); }
+.demo-cta { color-scheme: dark; }
+.demo-cta h2 { color: var(--bone); margin-bottom: 16px; }
+.demo-cta .actions { margin-top: 24px; }
 #source-dialog { width: min(535px, calc(100% - 32px)); max-height: 83dvh; padding: 0; color: var(--ink); color-scheme: light; background: var(--paper); border: 1px solid #929588; box-shadow: 0 24px 90px #0006; }
 #source-dialog::backdrop { background: #08121bc9; }
 .source-bar { align-items: center; padding: 8px 18px; background: #263a34; color: #f1eee3; font-size: .87rem; }

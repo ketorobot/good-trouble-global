@@ -51,7 +51,7 @@
         email.textContent = 'alex@goodtroubleglobal.com';
         status.append(email, document.createTextNode('.'));
         button.disabled = false;
-        button.textContent = 'Send to Good Trouble';
+        button.textContent = 'Send message';
       }
     });
   }
@@ -59,8 +59,8 @@
   if (receipt) {
     try {
       if (sessionStorage.getItem('gt-law-message-sent') === '1') {
-        receipt.textContent = 'Your message reached Good Trouble.';
-        document.querySelector('#law-receipt-copy').textContent = 'We’ll reply to the email address you gave us. In the meantime, you can explore the case demo.';
+        receipt.textContent = 'Got it. We’ll write you back.';
+        document.querySelector('#law-receipt-copy').textContent = 'Alex or Augie will reply to the email address you gave us. While you wait, you can try the software on the sample case.';
         sessionStorage.removeItem('gt-law-message-sent');
       }
     } catch {}

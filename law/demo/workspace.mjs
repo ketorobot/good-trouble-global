@@ -65,7 +65,7 @@ function render(resetQuestion) {
   citations(get('finding-cites'), view.cite);
   const toggle = get('change-record');
   toggle.textContent = added ? 'Remove ' + documents[issue.supplement].title.toLowerCase() : issue.addLabel;
-  get('edition-label').textContent = added ? 'Supplement included' : 'Original file';
+  get('edition-label').textContent = added ? 'New record added' : 'Original file';
   get('draft-title').textContent = issue.draftLabel;
   const paragraphs = view.draft.map(item => {
     const paragraph = document.createElement('p');
@@ -78,7 +78,7 @@ function render(resetQuestion) {
   });
   get('draft-text').replaceChildren(...paragraphs);
   get('next-point').textContent = view.next;
-  get('record-count').textContent = ids.length + ' exhibits';
+  get('record-count').textContent = ids.length + ' records';
   get('records').replaceChildren(...ids.map(id => cite(id, true)));
   if (resetQuestion) get('case-question').value = issue.ask;
   get('workspace').hidden = false;
@@ -160,7 +160,7 @@ get('ask-form').addEventListener('submit', async event => {
   const timer = setTimeout(() => controller.abort(), 26000);
   get('ask-button').disabled = true;
   get('answer').hidden = true;
-  get('answer-status').textContent = 'Reading the selected exhibits…';
+  get('answer-status').textContent = 'Reading the records…';
   try {
     const response = await fetch('/api/pi-question', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -169,17 +169,17 @@ get('ask-form').addEventListener('submit', async event => {
     });
     if (!response.ok) {
       const limit = response.status === 429;
-      throw new Error(limit ? 'The live question limit has been reached. The exhibits and sample drafts are still available.' : 'The AI could not return an answer. Try again in a moment. You can still read the exhibits and sample draft.');
+      throw new Error(limit ? 'The sample case has reached its question limit for now. You can still read the records and the sample drafts.' : 'It couldn’t return an answer. Try again in a moment. You can still read the records and the sample draft.');
     }
     const result = await response.json();
     if (pending !== controller) return;
-    if (typeof result.answer !== 'string' || !Array.isArray(result.sources) || !result.sources.every(id => current().ids.includes(id))) throw new Error('The AI returned an unreadable answer. Please try again.');
+    if (typeof result.answer !== 'string' || !Array.isArray(result.sources) || !result.sources.every(id => current().ids.includes(id))) throw new Error('The answer came back garbled. Please try again.');
     get('answer-text').textContent = result.answer;
     citations(get('answer-cites'), result.sources);
     get('answer').hidden = false;
     get('answer-status').textContent = 'Answer ready.';
   } catch (error) {
-    if (pending === controller) get('answer-status').textContent = error.name === 'AbortError' ? 'The AI timed out. Please try again.' : error.message;
+    if (pending === controller) get('answer-status').textContent = error.name === 'AbortError' ? 'That took too long. Please try again.' : error.message;
   } finally {
     clearTimeout(timer);
     if (pending === controller) {
