@@ -10,9 +10,10 @@
 <title>Dirty Doggies · Good Trouble</title>
 <meta name="description" content="A practice version of the Good Trouble app, set up for Dirty Doggies House of Beauty. Sample customers and appointments; nothing is sent.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="/demo/doggies.webmanifest">
+<link rel="apple-touch-icon" href="/demo/doggies-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Dirty Doggies">
+<script defer src="/demo/doggies-install.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -492,7 +493,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .in-next:active{transform:scale(.97)}
 .in-q{font:500 16px/1.4 Outfit,sans-serif;color:var(--gold);margin-bottom:12px}.in-card p.in-lead{margin-top:16px;color:var(--t3)}
 </style>
-<link rel="stylesheet" href="doggies.css">
+<link rel="stylesheet" href="doggies.css?v=conference1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -532,7 +533,13 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <symbol id="cat" viewBox="0 0 40 40"><path d="M6 5l10.5 7.5L7.5 21z" fill="var(--ear)"/><path d="M34 5L23.5 12.5 32.500 21z" fill="var(--ear)"/><ellipse cx="20" cy="22" rx="13.5" ry="12" fill="var(--fur)"/><ellipse cx="20" cy="27" rx="6" ry="4.4" fill="var(--muz)"/><ellipse cx="14.3" cy="20" rx="2.3" ry="2.7" fill="#DDE8A8"/><ellipse cx="25.7" cy="20" rx="2.3" ry="2.7" fill="#DDE8A8"/><ellipse cx="14.3" cy="20" rx=".8" ry="2.2" fill="#16161a"/><ellipse cx="25.7" cy="20" rx=".8" ry="2.2" fill="#16161a"/><path d="M18.6 24.4h2.8L20 26z" fill="#E2788A"/><path d="M20 26v1.2M20 27.200c-1 1.2-2.400 1.200-3.200.3M20 27.2c1 1.2 2.400 1.200 3.200.3M8 25.500l5.500 1M8 28.500l5.500-.5M32 25.500l-5.500 1M32 28.500l-5.500-.5" stroke="#16161a" stroke-width=".8" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
-<header class="demo-sales-nav"><span class="demo-brand">GOOD TROUBLE</span><span>Demo · Sample data</span></header>
+<header class="demo-sales-nav"><span class="demo-brand">GOOD TROUBLE</span><span>Sample data</span><button type="button" id="install-demo">Install app</button></header>
+<dialog class="approval" id="install-help">
+<h2>Install Dirty Doggies</h2>
+<p id="install-guide"></p>
+<p id="offline-state" role="status">Preparing the demo for offline use…</p>
+<form method="dialog"><button>Done</button></form>
+</dialog>
 <div class="app">
   <header class="salon">
     <div><h1>Dirty <span>Doggies</span></h1><p>House of Beauty · Hernando, FL</p></div>
@@ -541,97 +548,50 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <!-- HOME -->
   <section class="scr on" id="s-home">
     <div class="tiles">
-      <div class="tile w">
-        <div class="n" id="rev">$0</div>
-        <div class="l">This week<span class="tr">&uarr; 9%</span></div>
-        <div class="ic"><svg width="22" height="22"><use href="#i-trend"/></svg></div>
-        <svg class="sp" viewBox="0 0 300 46" preserveAspectRatio="none"><defs><linearGradient id="gf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D4C6A1" stop-opacity=".32"/><stop offset="1" stop-color="#D4C6A1" stop-opacity="0"/></linearGradient></defs><path d="M0 40 L40 32 L80 36 L120 24 L160 28 L200 14 L240 18 L300 4 L300 46 L0 46Z" fill="url(#gf)"/><path class="spl" d="M0 40 L40 32 L80 36 L120 24 L160 28 L200 14 L240 18 L300 4" fill="none" stroke="#D4C6A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="tile"><div class="n" id="appt">0</div><div class="l">Dogs &amp; cats<br>this week</div><div class="ic"><svg width="20" height="20"><use href="#i-paw"/></svg></div>
-        <svg class="sp" viewBox="0 0 160 34" preserveAspectRatio="none"><path class="spl" d="M0 26 L23 20 L46 24 L69 13 L92 17 L115 8 L138 12 L160 5" fill="none" stroke="#6FA8E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <button class="tile w inbox-summary" data-go="chat">
+        <span class="summary-title"><span id="pending">5</span> <span id="message-label">new messages</span> <span class="arrow" aria-hidden="true">›</span></span>
+        <span class="sources">2 texts · 1 Facebook · 1 Instagram · 1 voicemail</span>
+      </button>
+      <div class="tile"><div class="n" id="appt">6</div><div class="l">Pets booked today</div><div class="ic"><svg><use href="#i-paw"/></svg></div></div>
       <div class="tile rating">
-        <div class="n">4.9 <span class="stars" aria-label="out of five stars">★★★★★</span></div>
-        <div class="l"><b id="cap">0%</b> booked this week</div>
-        <div class="meter"><i id="capm"></i></div>
+        <div class="n" id="opening">1:30 PM</div>
+        <div class="l" id="opening-label">Only opening today</div>
       </div>
     </div>
-
-    <div class="h"><h2>Needs you</h2><span class="pill" id="pill">3</span></div>
+    <div class="h"><h2>Today’s alerts</h2><span class="pill" id="pill">2</span></div>
     <div class="pri" id="pri">
-      <div class="pr" data-id="a"><div class="ic"><svg><use href="#i-cal"/></svg></div><div><div class="t">Put Biscuit on the book</div><div class="s">Thursday 1:30 &middot; family said yes</div></div><div class="acts"><button class="ib yes" aria-label="Yes"><svg><use href="#i-check"/></svg></button><button class="ib" aria-label="Skip"><svg><use href="#i-x"/></svg></button></div></div>
-      <div class="pr" data-id="b"><div class="ic red"><svg><use href="#i-msg"/></svg></div><div><div class="t">Read a reply before it goes</div><div class="s">Bella’s mom &middot; cut too short</div></div><div class="acts"><button class="ib yes" aria-label="Yes"><svg><use href="#i-check"/></svg></button><button class="ib" aria-label="Skip"><svg><use href="#i-x"/></svg></button></div></div>
-      <div class="pr" data-id="c"><div class="ic blue"><svg><use href="#i-box"/></svg></div><div><div class="t">Shampoo is running low</div><div class="s">2 gallons left &middot; <span class="amt">$64</span></div></div><div class="acts"><button class="ib yes" aria-label="Yes"><svg><use href="#i-check"/></svg></button><button class="ib" aria-label="Skip"><svg><use href="#i-x"/></svg></button></div></div>
+      <div class="pr" data-id="cover"><div class="ic"><svg><use href="#i-users"/></svg></div>
+        <div><div class="t">Lisa called in sick</div><div class="s">Amy’s free from 9 to noon. Should I call her to cover?</div></div>
+        <button class="yes" type="button">Call Amy</button></div>
+      <div class="pr" data-id="book"><div class="ic"><svg><use href="#i-cal"/></svg></div>
+        <div><div class="t">A cancellation at 1:30</div><div class="s">Biscuit’s next on the waitlist. Marge said yes to 1:30. Book him?</div></div>
+        <button class="yes" type="button">Book him</button></div>
     </div>
-    <div class="done" id="done">All clear</div>
-
-    <section class="revenue-story" id="booking-story" aria-labelledby="story-heading">
-      <div class="story-kicker">Example <span>Sample conversation</span></div>
-      <h2 id="story-heading">A call during a groom</h2>
-      <p class="story-intro">Dana called while you were grooming. The assistant texted her back, asked you about the price, and booked Cooper after you answered.</p>
-      <div class="story-outcome"><div><strong>10:42</strong><span>Call came in</span></div><div><strong>12:21</strong><span>Appointment booked</span></div></div>
-      <button class="story-open" type="button" aria-expanded="false" aria-controls="story-details">See the conversation <span aria-hidden="true">↓</span></button>
-      <div id="story-details" hidden>
-        <div class="story-steps" role="group" aria-label="Conversation stages">
-          <button type="button" data-story-step="0" aria-pressed="true">1. Text back</button>
-          <button type="button" data-story-step="1" aria-pressed="false">2. Ask you</button>
-          <button type="button" data-story-step="2" aria-pressed="false">3. Book</button>
-        </div>
-        <div class="story-stage" aria-labelledby="story-stage-title">
-          <p class="story-date" id="story-date"></p>
-          <h3 id="story-stage-title" tabindex="-1"></h3>
-          <div class="story-messages" id="story-messages"></div>
-          <div class="story-work"><span>What the assistant did</span><p id="story-work"></p></div>
-          <div class="story-booking" id="story-booking" hidden><span class="story-booked">On the book · Example</span><h4><span class="av pet big"><svg style="--fur:#C89B6A;--ear:#94683C;--muz:#F1E2C8"><use href="#dog"/></svg></span>Cooper · Dana K.</h4><p>Saturday, August 29 · 9:00 AM</p><dl><div><dt>Full groom · new dog</dt><dd>Price at drop-off</dd></div><div><dt>Note for the groomer</dt><dd>Matted coat</dd></div><div class="story-total"><dt>Reminder to Dana</dt><dd>Friday</dd></div></dl><small>Booked in this example only. No one was contacted.</small></div>
-          <button class="story-next" type="button" data-story-next></button>
-          <div class="story-links" id="story-links" hidden><button type="button" data-story-messages>Open in Messages</button><button type="button" data-story-calendar>See it on the book</button></div>
-        </div>
-      </div>
-      <p class="story-disclaimer">Example conversation. No real messages or bookings.</p>
-    </section>
+    <button id="day-preview" type="button">
+      <span class="day-heading">First appointments <small>Full day ›</small></span>
+      <span id="first-three"></span>
+    </button>
   </section>
 
   <!-- MESSAGES -->
   <section class="scr" id="s-chat">
     <div id="inbox">
-      <div class="h"><h2>Messages</h2><span class="pill">3</span></div>
-      <div class="chips" id="chips">
-        <button class="chip on" data-f="all">All</button>
-        <button class="chip" data-f="sms"><svg><use href="#i-sms"/></svg>Calls &amp; texts</button>
-        <button class="chip" data-f="fb"><svg><use href="#i-fb"/></svg>Facebook</button>
-        <button class="chip" data-f="google"><svg><use href="#i-google"/></svg>Google</button>
-      </div>
-      <div id="mlist">
-        <div class="grp" data-p="sms">
-          <div class="ph"><svg><use href="#i-sms"/></svg>Calls &amp; texts<span class="c">4</span></div>
-          <div class="list">
-            <button class="msg" data-th="dana"><div class="av pet"><svg style="--fur:#C89B6A;--ear:#94683C;--muz:#F1E2C8"><use href="#dog"/></svg></div><div><div class="nm">Dana K. &middot; Cooper <span class="bn ok">Booked</span></div><div class="pv">Missed call &rarr; Saturday 9:00</div></div><div class="tm">10:42 AM</div></button>
-            <button class="msg" data-th="mj"><div class="av pet"><svg style="--fur:#F4F1EA;--ear:#D8D0C0;--muz:#FFFFFF"><use href="#dog"/></svg></div><div><div class="nm"><span class="un"></span>Marge J. &middot; Biscuit <span class="bn gd">Your OK</span></div><div class="pv">1:30 works!</div></div><div class="tm">9:12 AM</div></button>
-            <button class="msg" data-th="pt"><div class="av pet"><svg style="--fur:#B5651D;--ear:#8A4A12;--muz:#E9C9A0"><use href="#dog"/></svg></div><div><div class="nm">Pat T. &middot; Rosie</div><div class="pv">On my way ❤️</div></div><div class="tm">11:40 AM</div></button>
-            <button class="msg" data-th="cm"><div class="av pet"><svg style="--fur:#7A4E2D;--ear:#57351C;--muz:#C79A6B"><use href="#dog"/></svg></div><div><div class="nm">Carl M. &middot; Duke</div><div class="pv">Running 10 min late</div></div><div class="tm">Tue</div></button>
-          </div>
-        </div>
-        <div class="grp" data-p="fb">
-          <div class="ph"><svg><use href="#i-fb"/></svg>Facebook page<span class="c">2</span></div>
-          <div class="list">
-            <button class="msg" data-th="ap"><div class="av pet"><svg style="--fur:#D9B26F;--ear:#A87B3A;--muz:#F6EAD2"><use href="#dog"/></svg></div><div><div class="nm"><span class="un"></span>Ann P. &middot; Meatball</div><div class="pv">What’s in a full groom?</div></div><div class="tm">8:02 PM</div></button>
-            <button class="msg" data-th="df"><div class="av pet"><svg style="--fur:#E39A4A;--ear:#C97C2E;--muz:#F7E3C6"><use href="#cat"/></svg></div><div><div class="nm"><span class="un"></span>Donna F. &middot; Pickles</div><div class="pv">He hates baths</div></div><div class="tm">7:10 PM</div></button>
-          </div>
-        </div>
-        <div class="grp" data-p="google">
-          <div class="ph"><svg><use href="#i-google"/></svg>Google listing<span class="c">2</span></div>
-          <div class="list">
-            <button class="msg" data-th="kw"><div class="av pet"><svg style="--fur:#B9B4AC;--ear:#7D776F;--muz:#F2EEE8"><use href="#dog"/></svg></div><div><div class="nm">Karen W. &middot; Peaches <span class="bn ok">Booked</span></div><div class="pv">Saturday at 11 is perfect</div></div><div class="tm">Mon</div></button>
-            <button class="msg" data-th="jt"><div class="av pet"><svg style="--fur:#7A4E2D;--ear:#57351C;--muz:#C79A6B"><use href="#dog"/></svg></div><div><div class="nm">Jim T. &middot; Duke <span class="bn r">For you</span></div><div class="pv">Red spot on his belly</div></div><div class="tm">Mon</div></button>
-          </div>
-        </div>
-      </div>
+      <div class="h"><h2>One inbox</h2></div>
+      <p class="inbox-intro">Customers can reach you the way they always have. Your team can reply right here.</p>
+      <p class="inbox-intro">Start with a few replies you’ve written. The assistant can draft new ones in your voice, and your team can add a personal touch. You choose what gets sent automatically, if anything.</p>
+      <div class="chips" id="chips" aria-label="Filter by channel"></div>
+      <div id="mlist" class="list"></div>
     </div>
     <div class="thread" id="thread">
-      <button class="back" id="back"><svg><use href="#i-left"/></svg>Messages</button>
+      <button class="back" id="back"><svg><use href="#i-left"/></svg>Inbox</button>
       <div class="phone">
         <div class="ph-top"><div class="av pet" id="th-av"></div><div style="font-weight:700" id="th-nm">Dana K.</div><div class="tm" id="th-tm"></div></div>
-        <div class="msgs" id="msgs"></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <form id="respond">
+          <label for="reply">Suggested reply</label>
+          <textarea id="reply" rows="4" maxlength="800" required></textarea>
+          <div><small>Demo only. Nothing goes out.</small><button class="yes">Send</button></div>
+        </form>
       </div>
     </div>
   </section>
@@ -698,6 +658,31 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       <button class="g" data-tool="supplies"><div class="ico"><svg><use href="#i-box"/></svg></div>Supplies</button>
       <button class="g" data-tool="recap"><div class="ico"><svg><use href="#i-grid"/></svg></div>End of day</button>
     </div>
+    <details class="story-toggle"><summary>Try a sample call</summary>
+    <section class="revenue-story" id="booking-story" aria-labelledby="story-heading">
+      <div class="story-kicker">Example <span>Sample conversation</span></div>
+      <h2 id="story-heading">A call during a groom</h2>
+      <p class="story-intro">Dana called while you were grooming. The assistant texted her back, asked you about the price, and booked Cooper after you answered.</p>
+      <div class="story-outcome"><div><strong>8:42</strong><span>Call came in</span></div><div><strong>12:21</strong><span>Appointment booked</span></div></div>
+      <button class="story-open" type="button" aria-expanded="false" aria-controls="story-details">See the conversation <span aria-hidden="true">↓</span></button>
+      <div id="story-details" hidden>
+        <div class="story-steps" role="group" aria-label="Conversation stages">
+          <button type="button" data-story-step="0" aria-pressed="true">1. Text back</button>
+          <button type="button" data-story-step="1" aria-pressed="false">2. Ask you</button>
+          <button type="button" data-story-step="2" aria-pressed="false">3. Book</button>
+        </div>
+        <div class="story-stage" aria-labelledby="story-stage-title">
+          <p class="story-date" id="story-date"></p>
+          <h3 id="story-stage-title" tabindex="-1"></h3>
+          <div class="story-messages" id="story-messages"></div>
+          <div class="story-work"><span>What the assistant did</span><p id="story-work"></p></div>
+          <div class="story-booking" id="story-booking" hidden><span class="story-booked">On the book · Example</span><h4><span class="av pet big"><svg style="--fur:#C89B6A;--ear:#94683C;--muz:#F1E2C8"><use href="#dog"/></svg></span>Cooper · Dana K.</h4><p>Saturday, August 29 · 9:00 AM</p><dl><div><dt>Full groom · new dog</dt><dd>Price at drop-off</dd></div><div><dt>Note for the groomer</dt><dd>Matted coat</dd></div><div class="story-total"><dt>Reminder to Dana</dt><dd>Friday</dd></div></dl><small>Booked in this example only. No one was contacted.</small></div>
+          <button class="story-next" type="button" data-story-next></button>
+          <div class="story-links" id="story-links" hidden><button type="button" data-story-messages>Open in Inbox</button><button type="button" data-story-calendar>See it on the book</button></div>
+        </div>
+      </div>
+      <p class="story-disclaimer">Example conversation. No real messages or bookings.</p>
+    </section></details>
     <div class="ask">Something missing? Tell Alex.</div>
   </section>
 
@@ -705,8 +690,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 </div>
 
 <div class="tabs"><nav>
-  <button class="tab on" data-s="home"><span class="dot" data-n="3" id="tabdot"><svg><use href="#i-paw"/></svg></span>Home</button>
-  <button class="tab" data-s="chat"><svg><use href="#i-chat"/></svg>Messages</button>
+  <button class="tab on" data-s="home"><span class="dot" data-n="2" id="tabdot"><svg><use href="#i-paw"/></svg></span>Home</button>
+  <button class="tab" data-s="chat"><svg><use href="#i-chat"/></svg>Inbox</button>
   <button class="tab" data-s="cal"><svg><use href="#i-cal"/></svg>Book</button>
   <button class="tab" data-s="social"><svg><use href="#i-share"/></svg>Posts</button>
   <button class="tab" data-s="more"><svg><use href="#i-grid"/></svg>More</button>
@@ -764,7 +749,7 @@ window.petSvg=p=>{const[f,e,m,k]=Array.isArray(p)?p:['#D9B26F','#A87B3A','#F6EAD
   const bookingStory = {
     stages: [
       {
-        date: 'Thursday, August 27 · 10:42 AM',
+        date: 'Thursday, August 27 · 8:42 AM',
         title: 'The call comes in',
         messages: [
           ['ok', 'Missed call · you were mid-groom'],
@@ -874,12 +859,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // count
 function count(el,end,pre='',suf='',dur=900){if(reduce){el.textContent=pre+end.toLocaleString()+suf;return}const t0=performance.now();(function t(n){const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(end*e).toLocaleString()+suf;if(p<1)requestAnimationFrame(t)})(t0)}
 // dashboard
-function homeStats(){count($('#rev'),2640,'$');count($('#appt'),31);count($('#cap'),96,'','%');
- setTimeout(()=>$('#capm').style.width='96%',120)}
-homeStats();
 // tabs
 let moneyStarted=false;
-function go(s){$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.s===s));$$('.scr').forEach(x=>x.classList.remove('on'));$('#s-'+s).classList.add('on');window.scrollTo({top:0});
+function go(s){if(s==='chat')showInbox();$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.s===s));$$('.scr').forEach(x=>x.classList.remove('on'));$('#s-'+s).classList.add('on');window.scrollTo({top:0});
  if(s==='money'&&!moneyStarted){moneyStarted=true;setTimeout(()=>{$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%');$('#ringc').style.strokeDashoffset=314*(1-.67)},80)}}
 $$('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.s)));
 // social
@@ -899,42 +881,103 @@ $('#postbtn').addEventListener('click',()=>publish('now'));
 $('#schedbtn').addEventListener('click',()=>publish('later'));
 syncPost();
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-// priority
-let n=3;const pill=$('#pill'),dot=$('#tabdot'),toast=$('#toast');
-$('#pri').addEventListener('click',async e=>{const b=e.target.closest('.ib');if(!b)return;const c=b.closest('.pr');if(c.classList.contains('gone'))return;
- const accepted=b.classList.contains('yes');
- const actions={
-  a:['Put Biscuit on the book','Biscuit’s family asked for a weekday afternoon and said yes to Thursday at 1:30.','Add Biscuit J. to the sample book for Thursday at 1:30, full groom.'],
-  b:['Read the reply before it goes','Bella’s mom said the cut came out shorter than she wanted. The reply below is written and waiting for you. Change any word you like.','Send: “Thank you for telling us, and I’m sorry Bella’s cut wasn’t what you pictured. I’d like to make it right. Can I call you this afternoon?”'],
-  c:['Check the supply order','You’re down to 2 gallons of shampoo in this example. The usual order is 4 gallons, $64.','Add 4 gallons of shampoo to the order list for you to place. Nothing is bought.']
- };
- if(accepted&&!await GTDemo.review(...actions[c.dataset.id]))return;
- c.classList.add('gone');setTimeout(()=>c.style.display='none',350);n--;pill.textContent=n;dot.dataset.n=n;
- // Completed priority actions are reflected by the pending count and confirmation toast.
- toast.querySelector('span').textContent=accepted?'Done':'Skipped';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1100);
- if(c.dataset.id==='a'&&accepted)fillToday130();
- if(n===0){pill.classList.add('ok');setTimeout(()=>$('#done').classList.add('on'),380)}});
-// messages
+// The team and inbox examples share the same fictional appointment.
+const toast=$('#toast');
+function resolveTask(id,title,detail){
+ const row=$('#pri [data-id="'+id+'"]');
+ row.querySelector('.t').textContent=title;
+ row.querySelector('.s').textContent=detail;
+ row.querySelector('button')?.remove();
+ row.classList.add('resolved');
+ const count=$$('#pri button').length;
+ $('#pill').textContent=count||'Done';
+ $('#tabdot').dataset.n=count;
+ $('#tabdot').classList.toggle('dot',count>0);
+}
+$('#pri').addEventListener('click',async e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ if(button.closest('.pr').dataset.id==='cover'){
+   if(await GTDemo.review('Call Amy?', 'Amy said she’s free from 9 to noon.', '“Hi Amy, Lisa’s out sick. Could you cover her grooms from nine to noon today?”',
+    {confirmLabel:'Try the call',note:'Sample call only. No one will be contacted.'})){
+     resolveTask('cover','Amy can cover 9 to noon','Sample call · “Sure, I can be there by nine.”');
+   }
+ }else if(await GTDemo.review('Book Biscuit at 1:30?', 'Marge texted, “Yes, I can bring Biscuit at 1:30 today!”','Add Biscuit to today’s book and prepare a confirmation for Marge.',{confirmLabel:'Book Biscuit'})){
+   fillToday130();
+ }
+});
+
+const channels={all:'All',sms:'Text',fb:'Facebook',ig:'Instagram',vm:'Voicemail'};
 const TH={
- dana:{nm:'Dana K. · Cooper',pet:['#C89B6A','#94683C','#F1E2C8','dog'],tm:'Sample · Aug 27',seq:GTDemo.bookingStory.stages.flatMap(stage=>[['ok',stage.date],...stage.messages])},
- mj:{nm:'Marge J. · Biscuit',pet:['#F4F1EA','#D8D0C0','#FFFFFF','dog'],tm:'9:12 AM',seq:[['u','Hi, Biscuit is due for his haircut. Anything this week in the afternoon?'],['a','Thursday at 1:30 is open. Want it?'],['u','1:30 works!'],['a','Great. Checking with the groomer, then you’re set.'],['ok','Waiting for your OK']]},
- pt:{nm:'Pat T. · Rosie',pet:['#B5651D','#8A4A12','#E9C9A0','dog'],tm:'11:40 AM',seq:[['u','Is Rosie about done?'],['a','She’s under the dryer now. We’ll text you the minute she’s ready.'],['ok','Groomer tapped “ready” · 12:05'],['a','Rosie is ready and looking beautiful! Come by any time.'],['u','On my way ❤️']]},
- cm:{nm:'Carl M. · Duke',pet:['#7A4E2D','#57351C','#C79A6B','dog'],tm:'Tue',seq:[['u','Running 10 min late with Duke. He saw a squirrel.'],['a','No problem, thanks for letting us know. See you both soon.'],['ok','Note left for the groomer']]},
- ap:{nm:'Ann P. · Meatball',pet:['#D9B26F','#A87B3A','#F6EAD2','dog'],tm:'8:02 PM',seq:[['u','What’s included in a full groom?'],['a','Every groom includes a bath, blow dry, nails, ear cleaning and glands, plus a blueberry & oatmeal facial. Would you like me to find Meatball a time?'],['u','A facial?? He’s going to be insufferable. Yes please.'],['a','He’ll have earned it. What days work for you?']]},
- df:{nm:'Donna F. · Pickles',pet:['#E39A4A','#C97C2E','#F7E3C6','cat'],tm:'7:10 PM',seq:[['u','Do you groom cats?'],['a','We do. All sizes and breeds of dogs and cats. What’s your cat’s name?'],['u','Pickles. He hates baths'],['a','Most of them do. I’ll note that for the groomer. Friday at 10:00 is open. Should I hold it for Pickles?']]},
- kw:{nm:'Karen W. · Peaches',pet:['#B9B4AC','#7D776F','#F2EEE8','dog'],tm:'Mon',seq:[['u','Are you open Saturdays?'],['a','We are, 9 to 3. Would you like a Saturday spot?'],['u','Yes, a bath for Peaches. Saturday at 11 is perfect'],['a','Peaches is down for Saturday at 11:00. We’ll text a reminder Friday.'],['ok','Booked']]},
- jt:{nm:'Jim T. · Duke',pet:['#7A4E2D','#57351C','#C79A6B','dog'],tm:'Mon',seq:[['u','Duke has a red spot on his belly. Is it OK to still bring him in?'],['a','That’s a question for the groomer herself. I’ve passed it to her and she’ll get back to you today.'],['ok','Sent to you · not answered by the assistant']]}
+ pat:{nm:'Pat · Rosie',channel:'sms',tm:'8:42',pet:['#B5651D','#8A4A12','#E9C9A0','dog'],seq:[['u','Can you text me when Rosie’s ready? I’m just down the road.']],draft:'Of course, Pat! We’ll text you as soon as Rosie’s ready.'},
+ ann:{nm:'Ann · Meatball',channel:'fb',tm:'8:35',seq:[['u','Can I bring Meatball’s favorite blanket? He’s a little nervous.']],draft:'Absolutely, Ann! Bring his blanket along. We’ll take it slow with Meatball.'},
+ deb:{nm:'Debbie · Bella',channel:'vm',tm:'8:21',pet:['#754332','#4c2110','#ffc28c','dog'],seq:[['u','Hi, it’s Debbie. I need to move Bella’s Thursday groom. Friday morning or Monday would work if Lisa’s free. Just text me back.']],draft:'Hi Debbie! I’ll check with Lisa about Friday morning or Monday for Bella and text you back.'},
+ karen:{nm:'Karen · Peaches',channel:'ig',tm:'8:08',pet:['#B9B4AC','#7D776F','#F2EEE8','dog'],seq:[['u','Peaches still has her little pink bows in! Can we do purple next time?']],draft:'She kept them in! 💜 We’ll see what we have in purple for Peaches next time.'},
+ mj:{nm:'Marge · Biscuit',channel:'sms',tm:'7:57',pet:['#F4F1EA','#D8D0C0','#FFFFFF','dog'],seq:[['a','Hi Marge! We had a cancellation today. Would 1:30 work for Biscuit?'],['u','Yes, I can bring Biscuit at 1:30 today!']],draft:'Thanks, Marge! I’ll confirm as soon as Biscuit is on the book.'},
+ dana:{nm:'Dana · Cooper',channel:'sms',tm:'Earlier',pet:['#C89B6A','#94683C','#F1E2C8','dog'],seq:GTDemo.bookingStory.stages.flatMap(stage=>[['ok',stage.date],...stage.messages]),draft:''}
 };
-$('#mlist').addEventListener('click',e=>{const m=e.target.closest('.msg');if(!m)return;openThread(TH[m.dataset.th]);m.querySelector('.un')?.remove()});
-$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$$('.chip').forEach(x=>x.classList.toggle('on',x===c));$$('.grp').forEach(g=>g.classList.toggle('hide',c.dataset.f!=='all'&&g.dataset.p!==c.dataset.f))});
-$('#back').addEventListener('click',()=>{$('#thread').classList.remove('on');$('#inbox').style.display=''});
-let threadGeneration=0;
-function openThread(t,instant=false){const generation=++threadGeneration;$('#inbox').style.display='none';$('#thread').classList.add('on');$('#th-av').innerHTML=petSvg(t.pet);$('#th-nm').textContent=t.nm;$('#th-tm').textContent=t.tm;
- const box=$('#msgs');box.innerHTML='';let i=0;
- function add(k,x){const m=document.createElement('div');m.className='m '+k;m.textContent=x;box.appendChild(m)}
- if(instant){t.seq.forEach(([k,x])=>add(k,x));return}
- (function next(){if(generation!==threadGeneration||i>=t.seq.length)return;const [k,x]=t.seq[i++];if(k==='u'){add(k,x);setTimeout(next,450)}else{const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);setTimeout(()=>{if(generation!==threadGeneration)return;ty.remove();add(k,x);setTimeout(next,450)},reduce?0:600)}})()}
-// calendar
+let filter='all', active;
+const reply=$('#reply');
+function renderInbox(){
+ $('#mlist').replaceChildren();
+ for(const [key,t] of Object.entries(TH)){
+   if(filter!=='all'&&filter!==t.channel)continue;
+   const b=document.createElement('button');
+   b.className='msg';b.dataset.th=key;
+   b.innerHTML='<span class="av pet">'+petSvg(t.pet)+'</span><span><span class="nm"></span><span class="pv"></span></span><span class="tm"><b></b><br>'+t.tm+'</span>';
+   $('.nm',b).textContent=t.nm;
+   if(t!==TH.dana&&!t.sent){const dot=document.createElement('span');dot.className='un';dot.setAttribute('aria-label','Waiting for reply');$('.nm',b).prepend(dot)}
+   $('.pv',b).textContent=(t.sent&&t.seq.at(-1)[0]==='a'?'You · ':'')+t.seq.at(-1)[1];
+   $('b',b).textContent=channels[t.channel];
+   b.onclick=()=>openThread(t);
+   $('#mlist').append(b);
+ }
+}
+for(const [key,label] of Object.entries(channels)){
+ const b=document.createElement('button');b.className='chip';b.textContent=label;
+ b.onclick=()=>{
+   filter=key;
+   $$('#chips button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+   renderInbox();
+ };
+ $('#chips').append(b);
+}
+$('#chips button').click();
+function showInbox(){
+ $('#thread').classList.remove('on');$('#inbox').style.display='';
+ renderInbox();
+}
+$('#back').onclick=()=>{showInbox();$('#mlist [data-th="'+Object.keys(TH).find(k=>TH[k]===active)+'"]')?.focus()};
+function bubble(k,x){
+ const m=document.createElement('div');m.className='m '+k;m.textContent=x;$('#msgs').append(m);
+}
+function openThread(t){
+ active=t;$('#inbox').style.display='none';$('#thread').classList.add('on');
+ $('#th-av').innerHTML=petSvg(t.pet);$('#th-nm').textContent=t.nm;
+ $('#th-tm').textContent=t.channel==='vm'?'Voicemail transcript':channels[t.channel];
+ $('#msgs').replaceChildren();t.seq.forEach(pair=>bubble(...pair));
+ reply.value=t.draft;
+ $('#respond label').textContent=t.draft?'Suggested reply · edit freely':'Your reply';
+ $('#respond button').textContent=t.channel==='vm'?'Text back':'Send reply';
+ $('#respond button').disabled=!reply.value.trim();
+ window.scrollTo(0,0);$('#back').focus({preventScroll:true});
+}
+reply.oninput=()=>{active.draft=reply.value;active.edited=true;$('#respond button').disabled=!reply.value.trim()};
+$('#respond').onsubmit=e=>{
+ e.preventDefault();const value=reply.value.trim();if(!value)return;
+ active.seq.push(['a',value]);active.sent=true;
+ const waiting=Object.values(TH).filter(t=>t!==TH.dana&&!t.sent);
+ const breakdown=Object.keys(channels).map(k=>{
+   const n=waiting.filter(t=>t.channel===k).length;
+   return n?n+' '+(k==='sms'?(n===1?'text':'texts'):k==='vm'?'voicemail':channels[k]):'';
+ }).filter(Boolean);
+ $('#pending').textContent=waiting.length+'';
+ $('#message-label').textContent=waiting.length===1?'new message':'new messages';
+ $('.sources').textContent=breakdown.join(' · ')||'All caught up';
+ active.draft='';reply.value='';
+ bubble('a',value);$('#respond label').textContent='Demo reply sent · nothing left this page';
+ $('#respond button').disabled=true;
+};
 const TODAY=27, DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const NAMES=[['Rosie T.','Full groom',['#B5651D','#8A4A12','#E9C9A0','dog']],['Duke M.','Bath',['#7A4E2D','#57351C','#C79A6B','dog']],['Gizmo F.','Full groom',['#B9B4AC','#7D776F','#F2EEE8','dog']],['Luna B.','Full groom',['#34343B','#1E1E23','#B98B56','dog']],['Bear C.','Bath',['#7A4E2D','#57351C','#C79A6B','dog']],['Molly R.','Puppy’s first groom',['#D9B26F','#A87B3A','#F6EAD2','dog']],['Pickles F.','Cat groom',['#E39A4A','#C97C2E','#F7E3C6','cat']],['Peaches W.','Bath',['#B9B4AC','#7D776F','#F2EEE8','dog']],['Daisy L.','Teeth cleaning',['#F4F1EA','#D8D0C0','#FFFFFF','dog']],['Meatball P.','Full groom',['#D9B26F','#A87B3A','#F6EAD2','dog']]];
 const WAIT=[['Biscuit J.','Full groom',['#F4F1EA','#D8D0C0','#FFFFFF','dog']],['Lola S.','Bath',['#D9B26F','#A87B3A','#F6EAD2','dog']],['Murphy D.','Full groom',['#C89B6A','#94683C','#F1E2C8','dog']],['Coco P.','Nails',['#34343B','#1E1E23','#B98B56','dog']],['Mittens A.','Cat groom',['#3A3A42','#2A2A30','#F2EEE8','cat']],['Honey G.','Bath',['#B5651D','#8A4A12','#E9C9A0','dog']]];
@@ -964,11 +1007,23 @@ $('#mg').addEventListener('click',e=>{const c=e.target.closest('.dc');if(!c||c.c
 function fillSlot(el,who){if(!el||el.classList.contains('filling'))return;const i=+el.dataset.i;const dd=dayData(sel);const w=who||WAIT[(sel+i)%WAIT.length];
  el.classList.add('filling');el.querySelector('.fill').innerHTML='<i class="typing" style="padding:0;background:none"><i></i><i></i><i></i></i>';
  setTimeout(()=>{dd.slots[i]={t:dd.slots[i].t,who:[w[0],w[1],w[2]],filled:true};renderDay(sel);toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1100)},reduce?0:1000)}
-$('#sched').addEventListener('click',async e=>{const f=e.target.closest('.fill');if(!f)return;const el=f.closest('.open'),i=+el.dataset.i,w=WAIT[(sel+i)%WAIT.length];if(await GTDemo.review('Fill this opening?',w[0]+' is on the waiting list ('+w[1].toLowerCase()+') and the '+dayData(sel).slots[i].t+' spot fits. In this example the family already said yes.','Add this visit to the sample book.'))fillSlot(el,w)});
-function fillToday130(){const dd=dayData(TODAY);const i=dd.slots.findIndex(x=>x.t==='1:30'&&x.open);if(i<0)return;dd.slots[i]={t:'1:30',who:['Biscuit J.','Full groom',['#F4F1EA','#D8D0C0','#FFFFFF','dog']],filled:true};if(sel===TODAY)renderDay(TODAY);else renderMonth()}
+$('#sched').addEventListener('click',async e=>{const f=e.target.closest('.fill');if(!f)return;const el=f.closest('.open'),i=+el.dataset.i,w=sel===TODAY&&i===4?WAIT[0]:WAIT[(sel+i)%WAIT.length];if(await GTDemo.review('Fill this opening?',w[0]+' is on the waiting list ('+w[1].toLowerCase()+') and the '+dayData(sel).slots[i].t+' spot fits. In this example the family already said yes.','Add this visit to the sample book.')) {if(sel===TODAY&&i===4)fillToday130();else fillSlot(el,w)}});
+function fillToday130(){const dd=dayData(TODAY);const i=dd.slots.findIndex(x=>x.t==='1:30'&&x.open);if(i<0)return;
+$('#appt').textContent='7';$('#opening').textContent='Full';$('#opening-label').textContent='No openings today';
+resolveTask('book','Biscuit is booked for 1:30','Today’s book is updated. Text Marge from the inbox.');
+if(!TH.mj.edited&&!TH.mj.sent)TH.mj.draft='You’re all set, Marge! We’ll see you and Biscuit today at 1:30.';
+else TH.mj.draft='';
+TH.mj.seq.push(['ok','Booked today at 1:30']);
+dd.slots[i]={t:'1:30',who:['Biscuit J.','Full groom',['#F4F1EA','#D8D0C0','#FFFFFF','dog']],filled:true};if(sel===TODAY)renderDay(TODAY);else renderMonth()}
 $('#mprev').addEventListener('click',()=>{});$('#mnext').addEventListener('click',()=>{});
 renderDay(TODAY);
-window.addEventListener('gt-story-messages',()=>{go('chat');$('#inbox').style.display='none';openThread(TH.dana,true)});
+for(const slot of dayData(TODAY).slots.slice(0,3)){
+ const item=document.createElement('span');
+ item.innerHTML='<b>'+slot.t+' AM</b><strong>'+slot.who[0].split(' ')[0]+'</strong>'+slot.who[1];
+ $('#first-three').append(item);
+}
+$('#day-preview').onclick=()=>{renderDay(TODAY);go('cal')};
+window.addEventListener('gt-story-messages',()=>{filter='all';$('#chips button').click();go('chat');openThread(TH.dana)});
 window.addEventListener('gt-story-calendar',()=>{go('cal');renderDay(29)});
 })();
 </script>
@@ -979,7 +1034,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const sh=$('#modsheet'),body=$('#toolbody'),ttl=$('#modtitle'),toast=$('#toast');
 const T={
  calls:{name:'Missed calls',lead:'When your hands are on a dog and the phone rings, the caller gets a friendly text back right away. You read a short conversation later instead of playing voicemails.',rows:[
-  {ic:'sms',t:'Dana K. · new caller',s:'Matted goldendoodle · wants a morning next week',btn:'See reply',title:'Send this text back?',why:'Dana called at 10:42 while you were grooming. She hasn’t heard from anyone yet.',act:'Text: “Hi, this is Dirty Doggies. Sorry we missed you, we’re with a dog right now. How can we help?”',done:'Texted'},
+  {ic:'sms',t:'Dana K. · new caller',s:'Matted goldendoodle · wants a morning next week',btn:'See reply',title:'Send this text back?',why:'Dana called at 8:42 while you were grooming. She hasn’t heard from anyone yet.',act:'Text: “Hi, this is Dirty Doggies. Sorry we missed you, we’re with a dog right now. How can we help?”',done:'Texted'},
   {ic:'sms',t:'Marge J. · Biscuit',s:'Wants an afternoon this week',btn:'See reply',title:'Offer Marge a time?',why:'Thursday at 1:30 is open on the sample book.',act:'Text: “Hi Marge! Thursday at 1:30 is open for Biscuit. Want it?”',done:'Texted'},
   {ic:'bell',t:'Unknown number',s:'No message left · called once',btn:'Text back',title:'Text the caller back?',why:'They hung up without leaving a message. A short text gives them an easy way to reach you.',act:'Text: “Hi, this is Dirty Doggies. Sorry we missed your call. Can we help with anything?”',done:'Texted'}]},
  reminders:{name:'Reminders',lead:'Every family gets a short text the day before. If they need to change, you find out today instead of at 9 tomorrow with an empty table.',rows:[
