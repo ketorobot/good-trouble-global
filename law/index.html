@@ -6,7 +6,7 @@
 <title>AI for personal injury firms | Good Trouble</title>
 <meta name="description" content="Review a fictional collision file, trace a demand to the records and see which campaigns produce signed cases. Custom AI for plaintiff firms, built by Good Trouble.">
 <link rel="canonical" href="https://goodtroubleglobal.com/">
-<meta name="theme-color" content="#f5f2eb">
+<meta name="theme-color" content="#0a1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Good Trouble">
 <meta property="og:title" content="AI for personal injury firms | Good Trouble">
@@ -18,8 +18,9 @@
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/law/law.css?v=20261209">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=20261001">
+<link rel="stylesheet" href="/law/law.css?v=20261209p">
 <script src="/law/law.js?v=20261203" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CX7EDP4Z0N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CX7EDP4Z0N');</script>
@@ -29,38 +30,41 @@
 <header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="/law/" aria-label="Good Trouble for law firms home">
-<span class="brand-mark" aria-hidden="true"></span><span>Good Trouble</span></a>
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="255 34" transform="rotate(-60 60 60)"/><circle cx="93" cy="33" r="3" fill="currentColor"/><text x="60" y="75" text-anchor="middle" font-family="Marcellus,serif" font-size="43" fill="currentColor">GT</text></svg>
+<span>GOOD TROUBLE</span></a>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">＋</span></button>
-    <nav id="site-nav" aria-label="Main navigation"><a href="/law/demo/">Case demo</a><a href="#services">Case acquisition</a><a href="#about">Alex &amp; Augie</a><a class="button small" href="#contact">Talk to us <span aria-hidden="true">↗</span></a></nav>
+    <nav id="site-nav" aria-label="Main navigation"><a href="/law/demo/">Case demo</a><a href="#services">Case acquisition</a><a href="#about">Alex &amp; Augie</a><a class="button small" href="#contact">Talk to us</a></nav>
   </div>
 </header>
 <main id="main">
-  <section class="case-hero" aria-labelledby="headline">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">AI for personal injury firms</p>
-          <h1 id="headline">The six-week <em>gap.</em></h1>
-          <p class="lead">The adjuster flagged 42 days between a referral and the first PT visit. What does the record actually show?</p>
-          <a class="button" href="/law/demo/?issue=treatment">Examine the case <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="case-photo">
-          <img src="/law/collision-study.webp" alt="" width="863" height="552" fetchpriority="high">
-          <figcaption><span>Vega v. Alder Freight</span><span>Fictional case file</span></figcaption>
-        </figure>
+  <section class="hero case-hero" aria-labelledby="headline">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">AI for personal injury firms</p>
+        <h1 id="headline">What will the <em>adjuster challenge?</em></h1>
+        <p class="lead">In this file, it’s the six weeks between a PT referral and the first visit. The answer is in the clinic’s scheduling log.</p>
+        <p class="hero-detail">We build AI tools for personal injury lawyers. Add a record to the demo file, ask your own question, and open the exhibit behind the answer.</p>
+        <div class="actions"><a class="button" href="/law/demo/">Open the case demo <span aria-hidden="true">→</span></a><a class="text-link" href="#services">Which ads bring in signed cases?</a></div>
       </div>
-      <ol class="timeline" aria-label="Treatment timeline for the fictional case">
-        <li><time datetime="2025-02-06">06 Feb</time>PT referral</li>
-        <li><time datetime="2025-02-07">07 Feb</time>Call to clinic</li>
-        <li><time datetime="2025-03-20">20 Mar</time>First PT visit</li>
-      </ol>
+      <figure class="file-preview">
+        <div class="file-tab">Vega v. Alder Freight</div>
+        <div class="exhibit-sheet">
+          <figcaption><span>Adjuster correspondence</span><span>Fictional file</span></figcaption>
+          <div class="letter-head"><strong>Grove Mutual</strong><span>Claims Department</span></div>
+          <div class="letter-date">April 8, 2025</div>
+          <p class="letter-subject">Re: Mara Vega · February 4 collision</p>
+          <blockquote>Six weeks elapsed between the February 6 referral and the first documented PT visit on March 20. <mark>Please explain the interval.</mark></blockquote>
+          <div class="exhibit-foot"><span>Adjuster letter</span><span>Page 1</span></div>
+        </div>
+        <a class="exhibit-link" href="/law/demo/">Examine the supporting records <span aria-hidden="true">↗</span></a>
+      </figure>
     </div>
   </section>
 
   <section class="issue-section section" id="example" aria-labelledby="issue-title">
     <div class="wrap">
-      <h2 id="issue-title">Inside the case file</h2>
-      <p class="section-intro">We build AI tools for plaintiff firms. Try one here. Pick a question, add a record and see how the answer changes.</p>
+      <p class="eyebrow">Inside the demo</p>
+      <h2 id="issue-title">Three questions from <em>one collision file.</em></h2>
       <div class="issue-list">
         <a href="/law/demo/?issue=treatment"><span class="issue-kind">Demand preparation</span><div><h3>Can you account for the delay in PT?</h3><p>Read the referral and the first evaluation. Add the appointment log and see what changes in the response to the carrier.</p></div><span class="row-arrow" aria-hidden="true">↗</span></a>
         <a href="/law/demo/?issue=wages"><span class="issue-kind">Damages</span><div><h3>Did five missed shifts cost Vega $960?</h3><p>The employer confirms her hours. Payroll tells you how much went unpaid and how much came out of her leave balance.</p></div><span class="row-arrow" aria-hidden="true">↗</span></a>
