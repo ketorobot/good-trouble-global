@@ -24,8 +24,8 @@
 <script src="/law/law.js?v=20261209" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CX7EDP4Z0N"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CX7EDP4Z0N');</script>
-<link rel="stylesheet" href="/law/demo/demo.css?v=20261209q">
-<script type="module" src="/law/demo/workspace.mjs?v=20261209"></script>
+<link rel="stylesheet" href="/law/demo/demo.css?v=20261229a">
+<script type="module" src="/law/demo/workspace.mjs?v=20261229a"></script>
 </head>
 <body class="law-site demo-site">
 <a class="skip-link" href="#main">Skip to case file</a>
@@ -39,9 +39,9 @@
 <main id="main">
   <div class="demo-mast">
     <div class="wrap">
-      <p class="eyebrow">Try the software · Sample case, nothing here is real</p>
+      <p class="eyebrow">Fictional case file · Auto collision</p>
       <h1>Vega <em>v.</em> Alder Freight</h1>
-      <p>This is what your staff would see. A delivery truck rear-ended Mara Vega on February 4. Pick a question, add a record to the file and watch the answer change, or <a href="#ask">type a question of your own</a>. Click any source to read the page behind it.</p>
+      <p>A delivery truck rear-ended Mara Vega. Add a record to revise the draft or <a href="#ask">ask your own question</a>.</p>
     </div>
   </div>
   <section class="wrap static-note" id="case-excerpt" aria-labelledby="excerpt-title">
@@ -57,13 +57,14 @@
     <div class="workspace-grid">
       <div class="case-main">
         <section class="case-review" aria-labelledby="issue-question">
-          <p class="eyebrow">The question</p>
+          <p class="eyebrow" id="edition-label"></p>
           <h2 id="issue-question"></h2>
+          <ol class="case-facts" id="case-facts" aria-label="Key facts from the file"></ol>
           <div class="finding"><h3 id="finding-title"></h3><p id="finding-summary"></p><div class="citations" id="finding-cites"></div></div>
-          <div class="add-record"><button type="button" id="change-record" class="record-toggle"></button><span id="edition-label"></span></div>
+          <div class="add-record"><button type="button" id="change-record" class="record-toggle"></button><a class="draft-link" href="#draft-title" id="draft-link">Read draft ↓</a></div>
         </section>
         <section class="work-product" aria-labelledby="draft-title">
-          <div class="draft-heading"><div><p class="eyebrow">First draft · For an attorney to review</p><h2 id="draft-title"></h2></div>
+          <div class="draft-heading"><div><p class="eyebrow" id="draft-edition">For attorney review</p><h2 id="draft-title" tabindex="-1"></h2></div>
           <button type="button" id="save-draft" class="small-action">Download draft</button></div>
           <div id="draft-text"></div>
           <div class="open-point"><h3>What’s still missing</h3><p id="next-point"></p></div>

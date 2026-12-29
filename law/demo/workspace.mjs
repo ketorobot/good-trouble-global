@@ -52,6 +52,53 @@ function cancelQuestion() {
   get('answer-status').textContent = '';
 }
 
+// Pair each summary with the exhibit that actually supports it. A missing
+// fact is a prompt to add the record, never a citation to an absent exhibit.
+const facts = {
+  treatment: [
+    ['Feb 6', 'PT referral', 'referral'],
+    ['42 days', 'Unexplained'],
+    ['Mar 20', 'First PT visit', 'evaluation']
+  ],
+  wages: [
+    ['40 hours', 'Missed work', 'employer'],
+    ['$24/hr', 'Regular pay', 'employer'],
+    ['$960', 'Scheduled', 'employer']
+  ],
+  deposition: [
+    ['Unit 14', 'Truck', 'collision'],
+    ['Unknown', 'Tablet activity'],
+    ['8:17 am', 'Call logged', 'collision']
+  ]
+};
+const newFacts = {
+  treatment: [null, ['Feb 7', 'Vega called', 'scheduling'], null],
+  wages: [null, ['$384', 'Paid leave', 'payroll'], ['$576', 'Unpaid', 'payroll']],
+  deposition: [null, ['8:16:42', 'Unit activity', 'dispatch'], null]
+};
+function showFacts(added) {
+  const list = get('case-facts');
+  list.replaceChildren(...facts[activeIssue].map((original, i) => {
+    const changed = added && newFacts[activeIssue][i];
+    const [value, label, record] = changed || original;
+    const item = document.createElement('li');
+    const detail = document.createElement(record ? 'button' : 'span');
+    if (record) {
+      detail.type = 'button';
+      detail.setAttribute('aria-haspopup', 'dialog');
+      const doc = documents[record];
+      detail.setAttribute('aria-label', value + ', ' + label + '. Read ' + doc.title + ', ' + doc.page);
+      detail.addEventListener('click', () => exhibit(record));
+    }
+    const number = document.createElement('strong');
+    number.textContent = value;
+    detail.append(number, label);
+    if (changed) item.className = 'changed';
+    item.append(detail);
+    return item;
+  }));
+}
+
 function render(resetQuestion) {
   const { issue, added, view, ids } = current();
   cancelQuestion();
@@ -60,12 +107,16 @@ function render(resetQuestion) {
     else link.removeAttribute('aria-current');
   }
   get('issue-question').textContent = issue.question;
+  showFacts(added);
+  document.querySelector('.case-review').classList.toggle('supplemented', added);
+  get('draft-edition').textContent = added ? 'Revised draft · For attorney review' : 'First draft · For attorney review';
+  get('draft-link').textContent = added ? 'Read revised draft ↓' : 'Read draft ↓';
   get('finding-title').textContent = view.finding;
   get('finding-summary').textContent = view.summary;
   citations(get('finding-cites'), view.cite);
   const toggle = get('change-record');
-  toggle.textContent = added ? 'Remove ' + documents[issue.supplement].title.toLowerCase() : issue.addLabel;
-  get('edition-label').textContent = added ? 'New record added' : 'Original file';
+  toggle.textContent = added ? 'Remove ' + documents[issue.supplement].title.replace(/^[A-Z](?=[a-z])/, first => first.toLowerCase()) : issue.addLabel;
+  get('edition-label').textContent = added ? 'Added · ' + documents[issue.supplement].title : 'Original file · ' + ids.length + ' records';
   get('draft-title').textContent = issue.draftLabel;
   const paragraphs = view.draft.map(item => {
     const paragraph = document.createElement('p');
@@ -87,6 +138,7 @@ function render(resetQuestion) {
 
 function urlFor(issue, added) {
   const url = new URL(location.href);
+  url.hash = '';
   url.searchParams.set('issue', issue);
   if (added) url.searchParams.set('record', 'added');
   else url.searchParams.delete('record');
@@ -118,9 +170,19 @@ get('change-record').addEventListener('click', () => {
   else amended.add(activeIssue);
   history.pushState(null, '', urlFor(activeIssue, amended.has(activeIssue)));
   render(false);
+  const review = document.querySelector('.case-review');
+  if (review.getBoundingClientRect().top < document.querySelector('.site-header').getBoundingClientRect().bottom) {
+    review.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
   get('workspace-status').textContent = get('edition-label').textContent + '. ' + current().view.finding;
 });
-window.addEventListener('popstate', readLocation);
+// A jump to the draft or the question form must not clear a typed question.
+window.addEventListener('popstate', () => {
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('issue');
+  const issue = Object.hasOwn(issues, requested) ? requested : 'treatment';
+  if (issue !== activeIssue || (url.searchParams.get('record') === 'added') !== amended.has(issue)) readLocation();
+});
 get('close-source').addEventListener('click', () => get('source-dialog').close());
 get('source-dialog').addEventListener('click', event => {
   if (event.target === get('source-dialog')) {
