@@ -60,7 +60,7 @@
     try {
       if (sessionStorage.getItem('gt-law-message-sent') === '1') {
         receipt.textContent = 'Got it. We’ll write you back.';
-        document.querySelector('#law-receipt-copy').textContent = 'Alex or Augie will reply to the email address you gave us. While you wait, you can try the software on the sample case.';
+        document.querySelector('#law-receipt-copy').textContent = 'Alex will reply to the email address you gave us. While you wait, you can try the software on the sample case.';
         sessionStorage.removeItem('gt-law-message-sent');
       }
     } catch {}

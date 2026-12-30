@@ -62,7 +62,7 @@
 .campaign-sheet .total > * { border-bottom: 0; font-weight: 600; }
 .campaign-sheet .total td:last-child { color: #315541; }
 .campaign-sheet p { margin: 9px 0 0; padding-top: 12px; border-top: 1px solid var(--paper-line); font-size: .85rem; line-height: 1.45; }
-.law-site .founder-pair { align-self: center; }
+.law-site .founder-pair { place-self: center; grid-template-columns: 1fr; width: min(100%, 360px); }
 .law-site .founder-pair figure { margin: 0; min-width: 0; }
 .law-site .founder-pair img { height: clamp(190px, 24vw, 300px); }
 .founder-pair figcaption { text-align: center; padding: 13px 4px; color: var(--sand); font-size: .95rem; }
